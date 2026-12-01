@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jared G. Diaz | Student Portfolio</title>
+
+    <style>
+        :root {
+            --bg: #080d1a;
+            --card: #111b2f;
+            --border: #1e2d4a;
+            --text: #e6edf8;
+            --muted: #9fb0cc;
+            --accent: #4db8ff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+        body {
+            font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a { color: inherit; }
+        :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+        /* NAVIGATION */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.9rem 1.25rem;
+            background: rgba(8, 13, 26, 0.95);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo { font-size: 1.3rem; font-weight: 700; }
+        .logo span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            gap: 1.1rem;
+            list-style: none;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* SECTIONS */
+        .section { padding: 4.5rem 1.25rem; max-width: 1000px; margin: 0 auto; }
+
+        .section-title { margin-bottom: 1.75rem; }
+
+        .section-title p,
+        .welcome {
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title h2 { font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.15; }
+
+        /* HERO */
+        .hero { padding: 4rem 1.25rem 3rem; }
+
+        .hero-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .hero h1 { font-size: clamp(2.3rem, 8vw, 3.8rem); line-height: 1.1; margin-bottom: 0.8rem; }
+        .hero h1 span { color: var(--accent); }
+        .hero h2 { font-size: 1.15rem; font-weight: 500; color: var(--muted); margin-bottom: 1rem; }
+        .hero-description { color: var(--muted); max-width: 52ch; }
+
+        .hero-buttons { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.75rem; }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 2px solid var(--accent);
+        }
+
+        .primary-btn { background: var(--accent); color: #07101f; }
+        .secondary-btn { color: var(--accent); }
+        .btn:hover { filter: brightness(1.12); }
+
+        .hero-image {
+            justify-self: center;
+            width: 100%;
+            max-width: 300px;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            border: 3px solid var(--accent);
+            background: var(--card);
+            overflow: hidden;
+        }
+
+        .hero-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        /* CARDS */
+        .about-text,
+        .about-card,
+        .skill-card,
+        .info-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.5rem;
+        }
+
+        .about-content,
+        .skills-container,
+        .education-container { display: grid; gap: 1.1rem; }
+
+        h3 { font-size: 1.2rem; margin-bottom: 0.7rem; }
+        h4 { font-size: 1.05rem; font-weight: 500; margin-bottom: 0.4rem; }
+
+        .about-text p,
+        .about-card p,
+        .skill-card p,
+        .info-card p { color: var(--muted); }
+
+        .about-text p + p,
+        .about-card p + p,
+        .info-card p + p { margin-top: 0.5rem; }
+
+        .about-card strong { color: var(--text); font-weight: 500; }
+        .skill-icon { font-size: 1.8rem; margin-bottom: 0.4rem; }
+
+        /* INTERESTS */
+        .hobby-list { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+
+        .hobby-list span {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 0.5rem 1.1rem;
+            color: var(--muted);
+        }
+
+        /* CONTACT */
+        .contact-section p { color: var(--muted); margin-bottom: 1.25rem; }
+        .contact-section .email { margin-top: 1.25rem; margin-bottom: 0; }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 1.75rem 1.25rem;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        @media (min-width: 720px) {
+            .about-content { grid-template-columns: 1.4fr 1fr; }
+            .skills-container, .education-container { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 719px) {
+            .hero-container { grid-template-columns: 1fr; }
+            .hero-image { max-width: 220px; order: -1; }
+            .section { padding: 3.5rem 1.25rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+<header>
+    <nav class="navbar">
+
+        <h2 class="logo">JGD<span>.</span></h2>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+    </nav>
+</header>
+
+
+<!-- HOME SECTION -->
+<section id="home" class="hero">
+
+    <div class="hero-container">
+
+        <div class="hero-content">
+
+            <p class="welcome">WELCOME TO MY PORTFOLIO</p>
+
+            <h1>Hi, I'm <span>Jared G. Diaz</span></h1>
+
+            <h2>Student | Eager Learner</h2>
+
+            <p class="hero-description">
+                A student who enjoys learning new things, trying hands-on work, and improving a little every day. This page shows who I am, what I have studied, and what I want to achieve next.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#about" class="btn primary-btn">Learn About Me</a>
+                <a href="#contact" class="btn secondary-btn">Get in Touch</a>
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+            <img src="Profile.jpg" alt="Jared G. Diaz">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+<section id="about" class="section">
+
+    <div class="section-title">
+        <p>A LITTLE ABOUT ME</p>
+        <h2>About Me</h2>
+    </div>
+
+    <div class="about-content">
+
+        <div class="about-text">
+
+            <h3>My Story</h3>
+
+            <p>
+                My name is Jared G. Diaz. I am a student at
+                Cebu Technological University - Danao Campus,
+                taking up a Bachelor of Science in Mechatronics.
+                I like practical lessons where I can try things
+                myself and learn from my mistakes.
+            </p>
+
+            <p>
+                I am interested in how mechanical, electrical, and
+                electronic systems work together. Coming from an
+                Electrical Installation and Maintenance background,
+                I enjoy hands-on work and I am always looking for
+                ways to improve my skills.
+            </p>
+
+            <p>
+                My goal is to finish my studies with good results,
+                build strong skills in my field, and use what I
+                learn to start a career I can be proud of.
+            </p>
+
+        </div>
+
+        <div class="about-card">
+
+            <h3>Quick Facts</h3>
+
+            <p><strong>Name:</strong> Jared G. Diaz</p>
+
+            <p><strong>Course:</strong> BS Mechatronics</p>
+
+            <p><strong>School:</strong> CTU - Danao Campus</p>
+
+            <p><strong>Senior High:</strong> TVL - EIM</p>
+
+            <p><strong>Expected Graduation:</strong> 2029-2030</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SKILLS SECTION -->
+<section id="skills" class="section skills-section">
+
+    <div class="section-title">
+        <p>WHAT I CAN DO</p>
+        <h2>My Skills</h2>
+    </div>
+
+    <div class="skills-container">
+
+        <div class="skill-card">
+            <div class="skill-icon">🤝</div>
+            <h3>Teamwork</h3>
+            <p>
+                I work well with classmates, share ideas, and do my
+                part to finish group tasks on time.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">🧩</div>
+            <h3>Problem-Solving</h3>
+            <p>
+                I break problems into smaller steps and keep
+                trying different solutions until something works.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">💻</div>
+            <h3>Computer Skills</h3>
+            <p>
+                I am comfortable using computers for schoolwork,
+                research, and creating simple documents and web pages.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">📚</div>
+            <h3>Quick Learner</h3>
+            <p>
+                I enjoy learning new topics and applying them
+                in activities and school projects.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EDUCATION SECTION -->
+<section id="education" class="section">
+
+    <div class="section-title">
+        <p>WHERE I STUDIED</p>
+        <h2>My Education</h2>
+    </div>
+
+    <div class="education-container">
+
+        <div class="info-card">
+            <h3>🎓 College (Current)</h3>
+
+            <h4>Bachelor of Science in Mechatronics</h4>
+
+            <p>Cebu Technological University</p>
+
+            <p>Danao Campus</p>
+
+            <p>Expected Graduation: School Year 2029-2030</p>
+        </div>
+
+        <div class="info-card">
+            <h3>🏫 Senior High School</h3>
+
+            <h4>Technical-Vocational-Livelihood (TVL), Electrical Installation and Maintenance (EIM)</h4>
+
+            <p>Liloan National High School</p>
+
+            <p>Graduated: School Year 2024-2025</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INTERESTS SECTION -->
+<section class="section hobbies-section">
+
+    <div class="section-title">
+        <p>THINGS I ENJOY</p>
+        <h2>My Interests</h2>
+    </div>
+
+    <div class="hobby-list">
+
+        <span>Technology</span>
+        <span>Hands-on Learning</span>
+        <span>Problem Solving</span>
+        <span>Electrical Installation and Maintenance</span>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="section contact-section">
+
+    <div class="section-title">
+        <p>LET'S CONNECT</p>
+        <h2>Contact Me</h2>
+    </div>
+
+    <p>
+        Thank you for visiting my portfolio. Feel free to
+        send me a message.
+    </p>
+
+    <a href="mailto:jackstonejaja10@gmail.com" class="btn primary-btn">
+        Send Me an Email
+    </a>
+
+    <p class="email">
+        jackstonejaja10@gmail.com
+    </p>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Jared G. Diaz. All Rights Reserved.</p>
+    <p>Student Portfolio</p>
+</footer>
+
+</body>
+</html>
